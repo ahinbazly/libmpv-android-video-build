@@ -71,6 +71,7 @@ sed -i -e 's/#define FFMPEG_CONFIGURATION.*/#define FFMPEG_CONFIGURATION ""/' ..
 	--enable-runtime-cpudetect \
 	\
 	--enable-mbedtls \
+	--enable-zlib \
 	\
 	--enable-libdav1d \
 	\
@@ -103,6 +104,12 @@ sed -i -e 's/#define FFMPEG_CONFIGURATION.*/#define FFMPEG_CONFIGURATION ""/' ..
 	--enable-decoder=msmpeg* \
 	--enable-decoder=mjpeg* \
 	--enable-decoder=wmv* \
+	--enable-decoder=vc1 \
+	--enable-decoder=vc1image \
+	--enable-decoder=prores \
+	--enable-decoder=png \
+	--enable-decoder=gif \
+	--enable-decoder=webp \
 	\
 	--enable-decoder=aac* \
 	--enable-decoder=ac3 \
@@ -129,6 +136,11 @@ sed -i -e 's/#define FFMPEG_CONFIGURATION.*/#define FFMPEG_CONFIGURATION ""/' ..
 	--enable-decoder=pcm* \
 	--enable-decoder=dsd* \
 	--enable-decoder=dca \
+	--enable-decoder=truehd \
+	--enable-decoder=mlp \
+	'--enable-decoder=adpcm*' \
+	--enable-decoder=amrnb \
+	--enable-decoder=amrwb \
 	\
 	--enable-decoder=ssa \
 	--enable-decoder=ass \
@@ -144,6 +156,9 @@ sed -i -e 's/#define FFMPEG_CONFIGURATION.*/#define FFMPEG_CONFIGURATION ""/' ..
 	--enable-decoder=vplayer \
 	--enable-decoder=webvtt \
 	--enable-decoder=movtext \
+	--enable-decoder=ccaption \
+	--enable-decoder=sami \
+	--enable-decoder=microdvd \
 	\
 	--enable-demuxer=concat \
 	--enable-demuxer=data \
@@ -166,6 +181,7 @@ sed -i -e 's/#define FFMPEG_CONFIGURATION.*/#define FFMPEG_CONFIGURATION ""/' ..
 	--enable-demuxer=matroska \
 	--enable-demuxer=dash \
 	--enable-demuxer=webm_dash_manifest \
+	--enable-demuxer=gif \
 	\
 	--enable-demuxer=aac \
 	--enable-demuxer=ac3 \
@@ -194,6 +210,7 @@ sed -i -e 's/#define FFMPEG_CONFIGURATION.*/#define FFMPEG_CONFIGURATION ""/' ..
 	--enable-demuxer=truehd \
         --enable-demuxer=dts \
         --enable-demuxer=dtshd \
+	--enable-demuxer=caf \
 	\
 	--enable-demuxer=ass \
 	--enable-demuxer=srt \
@@ -202,6 +219,12 @@ sed -i -e 's/#define FFMPEG_CONFIGURATION.*/#define FFMPEG_CONFIGURATION ""/' ..
 	--enable-demuxer=subviewer \
 	--enable-demuxer=subviewer1 \
 	--enable-demuxer=vplayer \
+	--enable-demuxer=sup \
+	--enable-demuxer=vobsub \
+	--enable-demuxer=lrc \
+	--enable-demuxer=scc \
+	--enable-demuxer=sami \
+	--enable-demuxer=microdvd \
 	\
 	--enable-parser=h263 \
 	--enable-parser=h264 \
@@ -209,6 +232,10 @@ sed -i -e 's/#define FFMPEG_CONFIGURATION.*/#define FFMPEG_CONFIGURATION ""/' ..
 	--enable-parser=mpeg4 \
 	--enable-parser=mpeg4video \
 	--enable-parser=mpegvideo \
+	--enable-parser=vc1 \
+	--enable-parser=vp8 \
+	--enable-parser=vp9 \
+	--enable-parser=av1 \
 	\
 	--enable-parser=aac* \
 	--enable-parser=ac3 \
@@ -220,6 +247,8 @@ sed -i -e 's/#define FFMPEG_CONFIGURATION.*/#define FFMPEG_CONFIGURATION ""/' ..
 	--enable-parser=tak \
 	--enable-parser=vorbis \
  	--enable-parser=dca \
+	--enable-parser=mlp \
+	--enable-parser=opus \
 	\
 	--enable-filter=overlay \
 	--enable-filter=equalizer \
