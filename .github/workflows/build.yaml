@@ -1,24 +1,20 @@
 name: Build libmpv-android
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
     inputs:
-      logLevel:
-        description: 'Log level'
+      release_tag:
+        description: 'Frozen release tag'
+        type: choice
         required: true
-        default: 'warning'
+        options: ['0.42.subx.3.0']
       release:
-        description: 'Create draft release'
-        required: false
+        description: 'Request publication (disabled until acceptance gates exist)'
         type: boolean
         default: false
-  pull_request:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -26,51 +22,50 @@ jobs:
     runs-on: ubuntu-24.04
     container: docker.io/debian:bookworm-slim
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
       - name: Install dependency
         run: |
           echo "deb http://deb.debian.org/debian bookworm-backports main" | tee /etc/apt/sources.list.d/bookworm-backports.list
           apt update
-          apt install -y sudo git gcc-multilib libc-dev make automake pkg-config libtool nasm python3-jsonschema wget python3-jinja2 zip python3-pip
+          apt install -y ca-certificates curl unzip ninja-build sudo git gcc-multilib libc-dev make automake pkg-config libtool nasm python3-jsonschema wget python3-jinja2 zip python3-pip
           apt install -y -t bookworm-backports meson
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Validate release tag
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: test "$RELEASE_TAG" = '0.42.subx.3.0'
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           java-version: '17'
           distribution: 'temurin'
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
+        uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
-      - uses: nttld/setup-ndk@v1
-        with:
-          link-to-sdk: true
-          ndk-version: r27c
-      - name: Symlink SDK
-        working-directory: ./buildscripts
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+      - name: Install NDK r30
+        working-directory: buildscripts
+        shell: bash
         run: |
-          mkdir sdk
-          ln -s ${ANDROID_HOME} ./sdk/android-sdk-linux
+          source include/depinfo.sh
+          test "$v_ndk" = "30.0.16248370"
+          sdkmanager "ndk;$v_ndk"
+          mkdir -p sdk
+          ln -s "$ANDROID_HOME" sdk/android-sdk-linux
       - name: Bundle (default)
-        working-directory: ./buildscripts
-        run: |
-          sed -i -e 's/sudo//g' *.sh
-          sed -i 's/download-sdk\.sh/download-sdk-debian\.sh/g' download.sh
-          sed -i -e '/git reset --hard/d' patch.sh
-          sudo chmod +x include/download-sdk-debian.sh
-          sudo chmod +x bundle_default.sh
-          ./bundle_default.sh
-      - uses: actions/upload-artifact@v4
+        working-directory: buildscripts
+        run: ./bundle_default.sh --sources-only
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: artifact
-          path: /home/runner/work/libmpv-android-video-build/libmpv-android-video-build/buildscripts/*.jar
-      - uses: softprops/action-gh-release@v1
-        if: inputs.release == true
+          path: buildscripts/default-*.jar
+          if-no-files-found: error
+      # Phase 5 must require successful acceptance jobs and grant release-only write access.
+      - uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3
+        if: ${{ false && inputs.release && inputs.release_tag == '0.42.subx.3.0' }}
         with:
-          draft: false
-          prerelease: false
-          tag_name: "v1.2.6-subx2"
+          tag_name: ${{ inputs.release_tag }}
           target_commitish: ${{ github.sha }}
-          files: |
-            /home/runner/work/libmpv-android-video-build/libmpv-android-video-build/buildscripts/*.jar
+          files: buildscripts/default-*.jar
+          fail_on_unmatched_files: true

@@ -3,20 +3,85 @@
 ## Dependency versions
 
 v_sdk=9123335_latest
-v_ndk=27.2.12479018
+v_ndk=30.0.16248370
 v_sdk_build_tools=34.0.0
 
-v_libass=0.17.1
-v_harfbuzz=7.2.0
-v_fribidi=1.0.12
-v_freetype=2-13-0
-v_mbedtls=3.4.0
-v_dav1d=1.2.0
-v_libxml2=2.10.3
-v_ffmpeg=7.1.3
-v_mpv=32a164cc017acab50389f2194f720ccfd0b01a28
-v_libplacebo=d4624cbfb37fdef337a7da5794b66202671a89cd
-v_lcms2=lcms2.17
+
+v_mpv=v0.42.0
+repo_mpv=mpv-player/mpv
+sha_mpv=b0841e8c4d156b8403dc1876c4cbd9011eb583f3
+
+v_ffmpeg=n9.1
+repo_ffmpeg=FFmpeg/FFmpeg
+sha_ffmpeg=74e4393595cf2b5857f0da925c4e0dd74ea306e5
+
+v_libplacebo=v7.387.0
+repo_libplacebo=haasn/libplacebo
+sha_libplacebo=275f7dea27924cdd34ab2e6c20e448b6bc4fab65
+
+v_mbedtls=v3.6.8
+repo_mbedtls=Mbed-TLS/mbedtls
+sha_mbedtls=82e69999f91126589a28b70dd75b69fbcabe2711
+
+v_dav1d=1.6.0
+repo_dav1d=videolan/dav1d
+sha_dav1d=fea5342874fecce9020b0580073962b1e4999b15
+
+v_libass=0.17.5
+repo_libass=libass/libass
+sha_libass=4a05d8127f525943ebf45fdc6497c9e665947f0d
+
+v_freetype=VER-2-15-0
+repo_freetype=freetype/freetype
+sha_freetype=37515cf56ba3349656049edbed89ffc6f6466f2d
+
+v_harfbuzz=15.2.0
+repo_harfbuzz=harfbuzz/harfbuzz
+sha_harfbuzz=ed51d202cfd0c29372d3ee056eb0dc715688a410
+
+v_fribidi=v1.0.18
+repo_fribidi=fribidi/fribidi
+sha_fribidi=15393e4937aa95bcf865d92143735746aeb654fa
+
+v_libxml2=v2.15.4
+repo_libxml2=GNOME/libxml2
+sha_libxml2=96498992efa48d52b0e8b83058bd88dbdaf153c1
+
+v_lcms2=lcms2.20
+repo_lcms2=mm2/Little-CMS
+sha_lcms2=7717fce0d85447ef3b2df0cca2e99207c15eeecd
+
+v_brotli=v1.2.1
+repo_brotli=google/brotli
+sha_brotli=db24a98aed38a16de78cc05ca15cdd8dc2a0d92d
+
+v_zstd=v1.6.0
+repo_zstd=facebook/zstd
+sha_zstd=916e8e70b33317d469a41ee837e47317807815c8
+
+repo_glad=Dav1dde/glad
+sha_glad=73db193f853e2ee079bf3ca8a64aa2eaf6459043
+
+repo_fast_float=fastfloat/fast_float
+sha_fast_float=97b54ca9e75f5303507699d27c6b4f4efe4641a1
+
+repo_jinja=pallets/jinja
+sha_jinja=15206881c006c79667fe5154fe80c01c65410679
+
+repo_markupsafe=pallets/markupsafe
+sha_markupsafe=297fc8e356e6836a62087949245d09a28e9f1b13
+
+repo_vulkan_headers=KhronosGroup/Vulkan-Headers
+sha_vulkan_headers=74d8a6cb930c68ef617b202c3ff3c59d919e086b
+
+repo_framework=Mbed-TLS/mbedtls-framework
+sha_framework=ced31491c5ec907a6be533512f19dc1779230ac1
+
+repo_dlg=nyorain/dlg
+sha_dlg=395ccad2c1e0daae535c4d20bb0a3f2424648e17
+
+sources=(mpv ffmpeg libplacebo mbedtls dav1d libass freetype harfbuzz fribidi libxml2 lcms2 brotli zstd)
+
 v_libogg=1.3.5
 v_libvorbis=1.3.7
 v_libvpx=1.13.0
@@ -25,18 +90,7 @@ v_fftools_ffi=10070acb2c090edda86dba431f6c281145ceb221
 v_media_kit_android_helper=b768ce102cfa9b5ddec618bb939d689d1b0899fa
 v_gas_preprocessor=ac1836309c2e77023c228b7184485597286289d3
 
-## Pinned commit SHAs for tag-based clones
-sha_mbedtls=1873d3bfc2da771672bd8e7e8f41f57e0af77f33
-sha_dav1d=676a864a11af2c0522e1f992e770589543894686
-sha_libxml2=f507d167f1755b7eaea09fb1a44d29aab828b6d1
 sha_libvpx=d6eb9696aa72473c1a11d34d928d35a3acc0c9a9
-sha_ffmpeg=f46e514491172d15bd74b4abb1814cd2f05a763e
-sha_freetype=de8b92dd7ec634e9e2b25ef534c54a3537555c11
-sha_fribidi=6428d8469e536bcbb6e12c7b79ba6659371c435a
-sha_harfbuzz=a321c4fee56b15247c10f9aa3db7e7ccb3b8173b
-sha_libass=e8ad72accd3a84268275a9385beb701c9284e5b3
-sha_lcms2=5176347635785e53ee5cee92328f76fda766ecc6
-
 
 ## Dependency tree
 # I would've used a dict but putting arrays in a dict is not a thing

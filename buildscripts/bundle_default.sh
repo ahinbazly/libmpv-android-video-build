@@ -1,20 +1,17 @@
-# --------------------------------------------------
+#!/bin/bash
+set -eo pipefail
+cd "$(dirname "$0")"
 
-if [ ! -f "deps" ]; then
-  sudo rm -r deps
+# Preserve authenticated rollback assets between clean builds.
+if [[ -d deps ]]; then
+  find deps -mindepth 1 -maxdepth 1 ! -name baseline -exec rm -rf -- {} +
 fi
-if [ ! -f "prefix" ]; then
-  sudo rm -r prefix
-fi
+rm -rf prefix temp
+rm -f default-*.jar
 
-./download.sh
+./download.sh "$@"
 ./patch.sh
 
-# --------------------------------------------------
-
-if [ ! -f "scripts/ffmpeg" ]; then
-  rm scripts/ffmpeg.sh
-fi
 cp flavors/default.sh scripts/ffmpeg.sh
 
 # --------------------------------------------------
@@ -25,7 +22,7 @@ cp flavors/default.sh scripts/ffmpeg.sh
 
 cd deps/media-kit-android-helper
 
-sudo chmod +x gradlew
+chmod +x gradlew
 ./gradlew assembleRelease
 
 unzip -o app/build/outputs/apk/release/app-release.apk -d app/build/outputs/apk/release
