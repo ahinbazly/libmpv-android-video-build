@@ -1,0 +1,18 @@
+{
+  "default-arm64-v8a.jar": {
+    "bytes": 9242460,
+    "sha256": "30e068d9d26bcbc58370c4b277c77dbe8ac63a66865873f5fe053b10f0c1e50e"
+  },
+  "default-armeabi-v7a.jar": {
+    "bytes": 8288744,
+    "sha256": "ee036cef5d7c690ba5b6f3cc9306f3cde877e7b57c30d4f0720440ad4702f9ce"
+  },
+  "default-x86.jar": {
+    "bytes": 9985403,
+    "sha256": "40b4bb23a6c5982312ca5f0cd234abb0c8fadd9b734731b9df075a09ba299c0e"
+  },
+  "default-x86_64.jar": {
+    "bytes": 10074907,
+    "sha256": "38247747768550b9049041f354bfa3347d2253ee7ff1b2cb4288fe2de4a83b5e"
+  }
+}

@@ -286,5 +286,5 @@ grep -qx '#define CONFIG_NONFREE 0' config.h
 grep -qx '#define CONFIG_VERSION3 1' config.h
 sed -i 's/^#define FFMPEG_CONFIGURATION .*/#define FFMPEG_CONFIGURATION ""/' config.h
 
-make -j$cores
-make DESTDIR="$prefix_dir" install
+make REVISION="$v_ffmpeg" -j$cores
+make REVISION="$v_ffmpeg" DESTDIR="$prefix_dir" install

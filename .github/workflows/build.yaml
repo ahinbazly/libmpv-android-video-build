@@ -56,10 +56,19 @@ jobs:
       - name: Bundle (default)
         working-directory: buildscripts
         run: ./bundle_default.sh --sources-only
+      - name: Verify final JARs, ELF exports and FFmpeg configuration
+        working-directory: buildscripts
+        shell: bash
+        run: |
+          source include/depinfo.sh
+          python3 verify_android_build.py --readelf "$ANDROID_HOME/ndk/$v_ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: artifact
-          path: buildscripts/default-*.jar
+          path: |
+            buildscripts/default-*.jar
+            buildscripts/checksums.sha256
+            buildscripts/native-manifest.json
           if-no-files-found: error
       - name: Upload per-ABI configuration
         if: always()
