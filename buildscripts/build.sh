@@ -14,6 +14,7 @@ getdeps () {
 }
 
 loadarch () {
+	built=()
 	unset CC CXX CPATH LIBRARY_PATH C_INCLUDE_PATH CPLUS_INCLUDE_PATH
 
 	local apilvl=26
@@ -69,6 +70,13 @@ setup_prefix () {
 		mkdir -p "$native_dir"
 	fi
 
+	# Resolve -lc++ to the NDK static linker script in each target prefix.
+	local cxx_static
+	cxx_static=$( . ./include/path.sh; "$CXX" -print-file-name=libc++.a )
+	test -f "$cxx_static"
+	mkdir -p "$prefix_dir/lib"
+	ln -sf "$cxx_static" "$prefix_dir/lib/libc++.a"
+
 	local cpu_family=${ndk_triple%%-*}
 	[ "$cpu_family" == "i686" ] && cpu_family=x86
 
@@ -79,12 +87,14 @@ setup_prefix () {
 buildtype = 'release'
 default_library = 'static'
 wrap_mode = 'nodownload'
+c_link_args = ['-Wl,-z,max-page-size=16384']
+cpp_link_args = ['-Wl,-z,max-page-size=16384', '-static-libstdc++']
 [binaries]
 c = '$CC'
 cpp = '$CXX'
 ar = '$AR'
 strip = 'llvm-strip'
-pkgconfig = 'pkg-config'
+pkg-config = 'pkg-config'
 [host_machine]
 system = 'android'
 cpu_family = '$cpu_family'
@@ -94,6 +104,8 @@ CROSSFILE
 }
 
 build () {
+	local dep
+	[[ " ${built[*]} " != *" $1 "* ]] || return 0
 	if [ ! -d deps/$1 ]; then
 		printf >&2 '\e[1;31m%s\e[m\n' "Target $1 not found"
 		return 1
@@ -109,11 +121,13 @@ build () {
 
 	printf >&2 '\e[1;34m%s\e[m\n' "Building $1..."
 	pushd deps/$1
-	BUILDSCRIPT=../../scripts/$1.sh
- 	sudo chmod +x $BUILDSCRIPT
-	[ $cleanbuild -eq 1 ] && $BUILDSCRIPT clean
-    $BUILDSCRIPT build
-    popd
+	local recipe="../../scripts/$1.sh"
+	if [ "$cleanbuild" -eq 1 ]; then
+		bash -e "$recipe" clean
+	fi
+	bash -e "$recipe" build
+	popd
+	built+=("$1")
 }
 
 usage () {

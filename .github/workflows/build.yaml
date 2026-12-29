@@ -61,6 +61,13 @@ jobs:
           name: artifact
           path: buildscripts/default-*.jar
           if-no-files-found: error
+      - name: Upload per-ABI configuration
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ffmpeg-config
+          path: buildscripts/audit/
+          if-no-files-found: warn
       # Phase 5 must require successful acceptance jobs and grant release-only write access.
       - uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3
         if: ${{ false && inputs.release && inputs.release_tag == '0.42.subx.3.0' }}

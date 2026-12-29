@@ -13,9 +13,8 @@ metadata failed to find shaderc until shaderc.pc was linked to
 shaderc_combined.pc in the same directory. The alias yielded
 -lshaderc_combined with include and library paths under the test sysroot.
 
-In Phase 2, create that relative alias in each target lib/pkgconfig after
-installation. Check the installed shaderc/shaderc.h, inspect the archive
-members with NDK LLVM tools for the selected ABI, and verify the Meson
-cross-file lookup and link against the target prefix. Leave Vulkan enum
-detection to libplacebo's header checks. No target compilation or linking
-was performed in Phase 1.
+The shaderc recipe now creates the relative alias and checks the installed
+header and ELF machine of the archive members. libplacebo probes env.h
+through shaderc.h and uses PL_HAVE_SHADERC_VK_1_4 or PL_HAVE_SHADERC_VK_1_3
+in src/glsl/spirv_shaderc.c. The r30 compiler selects 1.3 while the
+Vulkan loader uses separate 1.4 headers. Verify the real links in Phase 2B.

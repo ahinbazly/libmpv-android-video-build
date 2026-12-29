@@ -12,7 +12,7 @@ rm -f default-*.jar
 ./download.sh "$@"
 ./patch.sh
 
-cp flavors/default.sh scripts/ffmpeg.sh
+rm -rf audit
 
 # --------------------------------------------------
 

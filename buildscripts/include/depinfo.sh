@@ -101,12 +101,14 @@ dep_libvorbis=(libogg)
 if [ -n "$ENCODERS_GPL" ]; then
 	dep_ffmpeg=(mbedtls dav1d libxml2 libvorbis libvpx libx264)
 else
-	dep_ffmpeg=(mbedtls dav1d libxml2)
+	dep_ffmpeg=(mbedtls dav1d libxml2 libass brotli zstd)
 fi
-dep_freetype2=()
+dep_brotli=()
+dep_zstd=()
+dep_freetype=(harfbuzz)
 dep_fribidi=()
 dep_harfbuzz=()
-dep_libass=(freetype fribidi harfbuzz)
+dep_libass=(harfbuzz freetype fribidi)
 dep_lua=()
 dep_shaderc=()
 dep_libplacebo=(shaderc lcms2)

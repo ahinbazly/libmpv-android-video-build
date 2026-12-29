@@ -12,12 +12,9 @@ else
 	exit 255
 fi
 
-$0 clean # separate building not supported, always clean
-
-if [ "$ndk_suffix" == "-arm64" ]; then
-	make CFLAGS="-fPIC -march=armv8-a+crypto" CXXFLAGS="-fPIC -march=armv8-a+crypto" -j$cores no_test
-else
-	make CFLAGS="-fPIC" CXXFLAGS="-fPIC" -j$cores no_test
-fi
-
-make CFLAGS=-fPIC CXXFLAGS=-fPIC DESTDIR="$prefix_dir" install
+# The Makefile shares objects across ABIs. Install only headers and archives.
+make clean
+make -j"$cores" CFLAGS="-O2 -fPIC" lib
+mkdir -p "$prefix_dir/include" "$prefix_dir/lib"
+cp -R include/mbedtls include/psa "$prefix_dir/include/"
+cp library/libmbed{tls,x509,crypto}.a "$prefix_dir/lib/"
